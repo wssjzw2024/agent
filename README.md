@@ -42,6 +42,12 @@ python -m app.age
 python -m app.shopping_list
 ```
 
+字典练习：
+
+```powershell
+python -m app.profile
+```
+
 每个步骤的说明和练习见 [LEARNING.md](LEARNING.md)。
 
 退出虚拟环境：
@@ -58,7 +64,8 @@ deactivate
 │   ├── hello.py      # 第一个变量与文字输出练习
 │   ├── greet.py      # 读取键盘输入并打招呼
 │   ├── age.py        # 文字转数字、计算和条件判断
-│   └── shopping_list.py  # 列表和 for 循环
+│   ├── shopping_list.py  # 列表和 for 循环
+│   └── profile.py    # 字典和键值
 ├── PHASE1.md         # 阶段 1 任务说明
 ├── LEARNING.md       # 零基础学习路线
 ├── ROADMAP.md        # 总体路线图
