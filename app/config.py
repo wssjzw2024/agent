@@ -13,5 +13,5 @@ def get_api_key():
 
 
 def get_model():
-    model = os.getenv("DEEPSEEK_MODEL", "").strip()
-    return model or "deepseek-flash"
+    model = os.getenv("DEEPSEEK_MODEL", "deepseek-flash").strip()
+    return model
