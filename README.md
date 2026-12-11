@@ -72,6 +72,7 @@ python -m unittest discover -s tests
 
 ```powershell
 $env:OPENAI_API_KEY = "你的 API 密钥"
+$env:OPENAI_MODEL = "你有权限使用的模型名称"
 ```
 
 密钥只保存在当前终端会话中，不要写入项目代码或提交到 Git。
@@ -94,6 +95,7 @@ deactivate
 │   ├── profile.py    # 字典和键值
 │   ├── faq.py        # 使用字典查找本地问答
 │   ├── config.py     # 读取模型 API 配置
+│   ├── client.py     # 发送问题并读取模型回答
 │   └── json_demo.py  # 字典与 JSON 互相转换
 ├── tests/            # 自动化测试
 ├── PHASE1.md         # 阶段 1 任务说明

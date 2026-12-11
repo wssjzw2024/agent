@@ -2,7 +2,7 @@ import os
 import unittest
 from unittest.mock import patch
 
-from app.config import get_api_key
+from app.config import get_api_key, get_model
 
 
 class GetAPIKeyTests(unittest.TestCase):
@@ -14,6 +14,17 @@ class GetAPIKeyTests(unittest.TestCase):
         with patch.dict(os.environ, {}, clear=True):
             with self.assertRaisesRegex(ValueError, "OPENAI_API_KEY"):
                 get_api_key()
+
+
+class GetModelTests(unittest.TestCase):
+    def test_returns_model_from_environment(self):
+        with patch.dict(os.environ, {"OPENAI_MODEL": "test-model"}):
+            self.assertEqual(get_model(), "test-model")
+
+    def test_reports_error_when_model_is_missing(self):
+        with patch.dict(os.environ, {}, clear=True):
+            with self.assertRaisesRegex(ValueError, "OPENAI_MODEL"):
+                get_model()
 
 
 if __name__ == "__main__":
