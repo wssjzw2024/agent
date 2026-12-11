@@ -185,7 +185,7 @@ Get-ChildItem app
 .\.venv\Scripts\python.exe -m unittest discover -s tests
 ```
 
-`app.config` 用 `os.getenv("DEEPSEEK_API_KEY", "")` 读取系统环境变量。如果没有设置，函数会显示清楚的错误。密钥放在运行环境里，代码只读取它，不把真实密钥写进文件。
+`app.config` 用 `os.getenv("DEEPSEEK_API_KEY", "")` 读取系统环境变量。如果没有设置，函数会显示清楚的错误。密钥放在运行环境里，代码只读取它，不把真实密钥写进文件。模型名称默认是 `deepseek-flash`，也可以用 `DEEPSEEK_MODEL` 环境变量覆盖。
 
 测试用 `patch.dict` 临时准备一个假密钥，检查读取和缺失两种情况。测试结束后，临时设置会自动恢复。
 
@@ -193,10 +193,9 @@ Get-ChildItem app
 
 ```powershell
 $env:DEEPSEEK_API_KEY = "你的 DeepSeek API 密钥"
-$env:DEEPSEEK_MODEL = "DeepSeek 控制台中可用的模型名称"
 ```
 
-练习：先运行测试，再在 PowerShell 中查看 `$env:DEEPSEEK_API_KEY`。不要把真实密钥发到聊天中或提交到 Git。
+默认模型是 `deepseek-flash`。如果要覆盖它，再设置 `$env:DEEPSEEK_MODEL`。练习：先运行测试，再在 PowerShell 中查看 `$env:DEEPSEEK_API_KEY`。不要把真实密钥发到聊天中或提交到 Git。
 
 ## 第 17 课：认识 JSON
 
@@ -212,7 +211,7 @@ JSON 是程序之间交换数据时常用的文字格式。`json.dumps(字典)` 
 
 ## 第 18 课：发送问题给模型
 
-`app.client` 负责把问题发给 DeepSeek 服务。真实请求需要 API 密钥和模型名称。请在 PowerShell 中设置 `DEEPSEEK_API_KEY` 和 `DEEPSEEK_MODEL`，再使用下一个步骤添加的命令行入口调用。
+`app.client` 负责把问题发给 DeepSeek 服务。真实请求需要 API 密钥，模型名称默认使用 `deepseek-flash`。需要选择其他模型时再设置 `DEEPSEEK_MODEL`。
 
 `Request` 把网址、JSON 数据和请求头放在一起。请求头中的 `Authorization` 用来发送密钥。`urlopen` 发送网络请求。服务返回 JSON 后，程序从 `choices` 中取出回答。
 

@@ -72,10 +72,9 @@ python -m unittest discover -s tests
 
 ```powershell
 $env:DEEPSEEK_API_KEY = "你的 DeepSeek API 密钥"
-$env:DEEPSEEK_MODEL = "DeepSeek 控制台中可用的模型名称"
 ```
 
-密钥只保存在当前终端会话中，不要写入项目代码或提交到 Git。
+程序默认使用 `deepseek-flash`，通常只需设置 API 密钥。需要使用其他可用模型时，再设置 `$env:DEEPSEEK_MODEL`。密钥只保存在当前终端会话中，不要写入项目代码或提交到 Git。
 
 退出虚拟环境：
 

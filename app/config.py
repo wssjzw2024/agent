@@ -14,8 +14,4 @@ def get_api_key():
 
 def get_model():
     model = os.getenv("DEEPSEEK_MODEL", "").strip()
-
-    if not model:
-        raise ValueError("缺少 DEEPSEEK_MODEL 环境变量。")
-
-    return model
+    return model or "deepseek-flash"

@@ -21,10 +21,13 @@ class GetModelTests(unittest.TestCase):
         with patch.dict(os.environ, {"DEEPSEEK_MODEL": "test-model"}):
             self.assertEqual(get_model(), "test-model")
 
-    def test_reports_error_when_model_is_missing(self):
+    def test_uses_default_when_model_is_missing(self):
         with patch.dict(os.environ, {}, clear=True):
-            with self.assertRaisesRegex(ValueError, "DEEPSEEK_MODEL"):
-                get_model()
+            self.assertEqual(get_model(), "deepseek-flash")
+
+    def test_uses_default_when_model_is_blank(self):
+        with patch.dict(os.environ, {"DEEPSEEK_MODEL": "   "}):
+            self.assertEqual(get_model(), "deepseek-flash")
 
 
 if __name__ == "__main__":
