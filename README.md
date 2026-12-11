@@ -2,7 +2,7 @@
 
 这个项目按照 [ROADMAP.md](ROADMAP.md) 逐阶段学习并构建企业级后端 Agent。
 
-当前处于阶段 0 的项目初始化，已准备 Python 包结构、虚拟环境配置和基础测试配置。
+当前处于阶段 0，已经具备命令行模型问答程序的最小实现。
 
 ## 本地开发
 
@@ -14,6 +14,27 @@ py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -e ".[dev]"
+```
+
+设置模型 API 配置。可以在 PowerShell 中执行：
+
+```powershell
+$env:OPENAI_API_KEY = "你的 API 密钥"
+$env:OPENAI_MODEL = "gpt-4o-mini"
+```
+
+也可以参考 `.env.example` 设置对应的本地环境变量。程序不会自动读取 `.env` 文件，避免把密钥加载行为隐藏在依赖中。
+
+发送一个问题：
+
+```powershell
+python -m app.cli "请用一句话介绍人工智能"
+```
+
+成功时输出 JSON：
+
+```json
+{"answer":"模型返回的回答"}
 ```
 
 运行测试：
@@ -33,7 +54,11 @@ deactivate
 ```text
 .
 ├── app/              # 应用代码
+│   ├── cli.py        # 命令行入口
+│   ├── client.py     # 模型 API 客户端
+│   └── config.py     # 环境变量配置
 ├── tests/            # 自动化测试
+├── .env.example      # 配置示例
 ├── PHASE1.md         # 阶段 1 任务说明
 ├── ROADMAP.md        # 总体路线图
 └── pyproject.toml    # Python 项目和测试配置
