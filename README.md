@@ -18,7 +18,13 @@ python -m pip install --upgrade pip
 python -m pip install -e .
 ```
 
-目前先学习 Python 基础和项目命令。应用功能和测试会在后续学习步骤中逐项添加。
+目前从变量和 `print` 开始。运行第一个小练习：
+
+```powershell
+python -m app.hello
+```
+
+每个步骤的说明和练习见 [LEARNING.md](LEARNING.md)。
 
 退出虚拟环境：
 
@@ -30,7 +36,8 @@ deactivate
 
 ```text
 .
-├── app/              # 后续逐步添加应用代码
+├── app/              # Python 学习练习和后续应用代码
+│   └── hello.py      # 第一个变量与文字输出练习
 ├── PHASE1.md         # 阶段 1 任务说明
 ├── LEARNING.md       # 零基础学习路线
 ├── ROADMAP.md        # 总体路线图
