@@ -5,3 +5,8 @@ age = int(age_text)
 next_year_age = age + 1
 
 print(f"明年你{next_year_age}岁。")
+
+if age >= 18:
+    print("你已满 18 岁。")
+else:
+    print("你还未满 18 岁。")

@@ -51,7 +51,7 @@ deactivate
 ├── app/              # Python 学习练习和后续应用代码
 │   ├── hello.py      # 第一个变量与文字输出练习
 │   ├── greet.py      # 读取键盘输入并打招呼
-│   └── age.py        # 文字转数字并进行简单计算
+│   └── age.py        # 文字转数字、计算和条件判断
 ├── PHASE1.md         # 阶段 1 任务说明
 ├── LEARNING.md       # 零基础学习路线
 ├── ROADMAP.md        # 总体路线图
