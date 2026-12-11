@@ -5,7 +5,12 @@ answers = {
     "你能做什么": "我可以回答预先写好的问题。",
 }
 
+
+def get_answer(question):
+    return answers.get(question, "我还不知道这个问题的答案。")
+
+
 question = input("请输入问题：")
-answer = answers.get(question, "我还不知道这个问题的答案。")
+answer = get_answer(question)
 
 print(answer)
