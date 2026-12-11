@@ -56,6 +56,12 @@ python -m app.faq
 
 每个步骤的说明和练习见 [LEARNING.md](LEARNING.md)。
 
+运行自动测试：
+
+```powershell
+python -m unittest discover -s tests
+```
+
 退出虚拟环境：
 
 ```powershell
@@ -73,6 +79,7 @@ deactivate
 │   ├── shopping_list.py  # 列表和 for 循环
 │   ├── profile.py    # 字典和键值
 │   └── faq.py        # 使用字典查找本地问答
+├── tests/            # 自动化测试
 ├── PHASE1.md         # 阶段 1 任务说明
 ├── LEARNING.md       # 零基础学习路线
 ├── ROADMAP.md        # 总体路线图

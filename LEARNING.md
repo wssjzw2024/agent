@@ -163,6 +163,20 @@ Get-ChildItem app
 
 练习：把默认回答改成另一句话，分别输入已知问题和未知问题，观察只有未知问题的回答会改变。
 
+## 第 15 课：第一次自动测试
+
+运行测试：
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests
+```
+
+`tests/test_faq.py` 里有两个测试，分别检查已知问题和未知问题。`assertEqual(实际结果, 预期结果)` 会检查两个结果是否相同。全部通过时，Python 会显示 `OK`。
+
+`from app.faq import get_answer` 会从 `app.faq` 文件中拿到 `get_answer` 函数。`if __name__ == "__main__":` 表示只有直接运行 `app.faq` 时才启动交互问答，被测试导入时不会等待输入。
+
+练习：把测试里的问题改成一个不存在的问题，再运行测试，看看测试怎样报告结果。之后把问题改回来。
+
 命令行问答、API 配置和模型调用会放到后续步骤，届时再解释所需代码。
 
 ## 学习记录

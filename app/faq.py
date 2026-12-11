@@ -10,7 +10,11 @@ def get_answer(question):
     return answers.get(question, "我还不知道这个问题的答案。")
 
 
-question = input("请输入问题：")
-answer = get_answer(question)
+def main():
+    question = input("请输入问题：")
+    answer = get_answer(question)
+    print(answer)
 
-print(answer)
+
+if __name__ == "__main__":
+    main()
