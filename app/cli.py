@@ -33,6 +33,7 @@ def main(argv: list[str] | None = None) -> int:
         print("错误：问题不能为空。", file=sys.stderr)
         return 2
 
+    # 命令行入口负责把配置、客户端和用户输入连接起来。
     try:
         settings = Settings.from_env()
         answer = ModelClient(settings).ask(prompt)

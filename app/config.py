@@ -20,6 +20,7 @@ class Settings:
 
     @classmethod
     def from_env(cls) -> "Settings":
+        # 从当前系统环境读取配置，密钥不需要写进代码。
         api_key = os.getenv("OPENAI_API_KEY", "").strip()
         if not api_key:
             raise ConfigurationError(

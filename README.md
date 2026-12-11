@@ -3,8 +3,11 @@
 这个项目按照 [ROADMAP.md](ROADMAP.md) 逐阶段学习并构建企业级后端 Agent。
 
 当前处于阶段 0，已经具备命令行模型问答程序的最小实现。
+如果你是 Python 初学者，请从 [零基础学习路线](LEARNING.md) 开始，按小步骤阅读和运行项目。
 
 ## 本地开发
+
+第一次使用时创建虚拟环境并安装项目：
 
 在 PowerShell 中执行：
 
@@ -23,7 +26,7 @@ $env:OPENAI_API_KEY = "你的 API 密钥"
 $env:OPENAI_MODEL = "gpt-4o-mini"
 ```
 
-也可以参考 `.env.example` 设置对应的本地环境变量。程序不会自动读取 `.env` 文件，避免把密钥加载行为隐藏在依赖中。
+`.env.example` 是配置名称和值的参考样例。程序直接读取 PowerShell 环境变量，不会自动加载 `.env` 文件。
 
 发送一个问题：
 
@@ -60,6 +63,7 @@ deactivate
 ├── tests/            # 自动化测试
 ├── .env.example      # 配置示例
 ├── PHASE1.md         # 阶段 1 任务说明
+├── LEARNING.md       # 零基础学习路线
 ├── ROADMAP.md        # 总体路线图
 └── pyproject.toml    # Python 项目和测试配置
 ```

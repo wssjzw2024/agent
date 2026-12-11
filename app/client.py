@@ -20,6 +20,7 @@ class ModelClient:
         self._opener = opener
 
     def ask(self, prompt: str) -> str:
+        # 先检查问题，再组成请求并发送给模型服务。
         prompt = prompt.strip()
         if not prompt:
             raise ValueError("问题不能为空。")
@@ -28,6 +29,7 @@ class ModelClient:
             "model": self._settings.model,
             "messages": [{"role": "user", "content": prompt}],
         }
+        # HTTP 请求使用 JSON 格式，密钥通过请求头发送。
         request = Request(
             url=f"{self._settings.base_url}/chat/completions",
             data=json.dumps(payload).encode("utf-8"),
@@ -39,6 +41,7 @@ class ModelClient:
         )
 
         try:
+            # 等待服务响应，并把 JSON 文本转成 Python 字典。
             with self._opener(request, timeout=self._settings.timeout_seconds) as response:
                 response_data = json.loads(response.read().decode("utf-8"))
         except HTTPError as exc:
