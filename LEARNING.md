@@ -217,6 +217,19 @@ JSON 是程序之间交换数据时常用的文字格式。`json.dumps(字典)` 
 
 测试通过模拟服务响应来检查请求内容和回答读取，不会连接网络，也不会产生 API 费用。
 
+## 第 19 课：启动问答程序
+
+在 PowerShell 中设置自己的 DeepSeek API 密钥，然后运行：
+
+```powershell
+$env:DEEPSEEK_API_KEY = "你的 DeepSeek API 密钥"
+\.venv\Scripts\python.exe -m app.cli
+```
+
+程序会等待你输入问题。`app.cli` 是命令行入口，负责读取问题、调用 `ask_model` 并显示回答。`python -m app.cli` 表示让 Python 按模块方式运行 `app/cli.py`。
+
+CLI 测试用模拟函数检查正常回答、空问题和请求失败，不会调用真实模型。
+
 命令行问答、API 配置和模型调用会放到后续步骤，届时再解释所需代码。
 
 ## 学习记录
