@@ -7,23 +7,23 @@ from app.config import get_api_key, get_model
 
 class GetAPIKeyTests(unittest.TestCase):
     def test_returns_api_key_from_environment(self):
-        with patch.dict(os.environ, {"OPENAI_API_KEY": "test-key"}):
+        with patch.dict(os.environ, {"DEEPSEEK_API_KEY": "test-key"}):
             self.assertEqual(get_api_key(), "test-key")
 
     def test_reports_error_when_api_key_is_missing(self):
         with patch.dict(os.environ, {}, clear=True):
-            with self.assertRaisesRegex(ValueError, "OPENAI_API_KEY"):
+            with self.assertRaisesRegex(ValueError, "DEEPSEEK_API_KEY"):
                 get_api_key()
 
 
 class GetModelTests(unittest.TestCase):
     def test_returns_model_from_environment(self):
-        with patch.dict(os.environ, {"OPENAI_MODEL": "test-model"}):
+        with patch.dict(os.environ, {"DEEPSEEK_MODEL": "test-model"}):
             self.assertEqual(get_model(), "test-model")
 
     def test_reports_error_when_model_is_missing(self):
         with patch.dict(os.environ, {}, clear=True):
-            with self.assertRaisesRegex(ValueError, "OPENAI_MODEL"):
+            with self.assertRaisesRegex(ValueError, "DEEPSEEK_MODEL"):
                 get_model()
 
 

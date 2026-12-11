@@ -1,4 +1,4 @@
-"""通过 OpenAI Chat Completions API 发送一个问题。"""
+"""通过 DeepSeek Chat Completions API 发送一个问题。"""
 
 import json
 from urllib.error import HTTPError, URLError
@@ -21,7 +21,7 @@ def ask_model(question):
         "messages": [{"role": "user", "content": question}],
     }
     request = Request(
-        "https://api.openai.com/v1/chat/completions",
+        "https://api.deepseek.com/v1/chat/completions",
         data=json.dumps(payload).encode("utf-8"),
         headers={
             "Authorization": f"Bearer {get_api_key()}",

@@ -68,11 +68,11 @@ python -m app.json_demo
 python -m unittest discover -s tests
 ```
 
-设置模型 API 密钥时，在 PowerShell 当前窗口执行：
+设置 DeepSeek API 密钥和模型名称时，在 PowerShell 当前窗口执行：
 
 ```powershell
-$env:OPENAI_API_KEY = "你的 API 密钥"
-$env:OPENAI_MODEL = "你有权限使用的模型名称"
+$env:DEEPSEEK_API_KEY = "你的 DeepSeek API 密钥"
+$env:DEEPSEEK_MODEL = "DeepSeek 控制台中可用的模型名称"
 ```
 
 密钥只保存在当前终端会话中，不要写入项目代码或提交到 Git。

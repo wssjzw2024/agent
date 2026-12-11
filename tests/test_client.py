@@ -26,8 +26,8 @@ class AskModelTests(unittest.TestCase):
             {"choices": [{"message": {"content": "测试回答"}}]}
         )
         environment = {
-            "OPENAI_API_KEY": "test-key",
-            "OPENAI_MODEL": "test-model",
+            "DEEPSEEK_API_KEY": "test-key",
+            "DEEPSEEK_MODEL": "test-model",
         }
 
         with patch.dict(os.environ, environment):
@@ -36,6 +36,11 @@ class AskModelTests(unittest.TestCase):
 
         self.assertEqual(answer, "测试回答")
         request = mock_urlopen.call_args.args[0]
+        self.assertEqual(
+            request.full_url,
+            "https://api.deepseek.com/v1/chat/completions",
+        )
+        self.assertEqual(request.get_header("Authorization"), "Bearer test-key")
         sent_data = json.loads(request.data.decode("utf-8"))
         self.assertEqual(sent_data["model"], "test-model")
         self.assertEqual(sent_data["messages"][0]["content"], "你好")
@@ -43,8 +48,8 @@ class AskModelTests(unittest.TestCase):
     def test_reports_missing_answer_in_api_response(self):
         response = FakeResponse({})
         environment = {
-            "OPENAI_API_KEY": "test-key",
-            "OPENAI_MODEL": "test-model",
+            "DEEPSEEK_API_KEY": "test-key",
+            "DEEPSEEK_MODEL": "test-model",
         }
 
         with patch.dict(os.environ, environment):
