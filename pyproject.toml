@@ -9,14 +9,5 @@ description = "A learning project for building an enterprise backend agent"
 requires-python = ">=3.11"
 dependencies = []
 
-[project.optional-dependencies]
-dev = [
-    "pytest>=8.0",
-]
-
 [tool.setuptools.packages.find]
 include = ["app*"]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-addopts = "-q"

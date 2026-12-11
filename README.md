@@ -2,8 +2,7 @@
 
 这个项目按照 [ROADMAP.md](ROADMAP.md) 逐阶段学习并构建企业级后端 Agent。
 
-当前处于阶段 0，已经具备命令行模型问答程序的最小实现。
-如果你是 Python 初学者，请从 [零基础学习路线](LEARNING.md) 开始，按小步骤阅读和运行项目。
+当前从空的应用代码开始，按 [零基础学习路线](LEARNING.md) 一边学习 Python，一边逐步添加功能。
 
 ## 本地开发
 
@@ -16,35 +15,10 @@ Set-Location D:\agent
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install -e ".[dev]"
+python -m pip install -e .
 ```
 
-设置模型 API 配置。可以在 PowerShell 中执行：
-
-```powershell
-$env:OPENAI_API_KEY = "你的 API 密钥"
-$env:OPENAI_MODEL = "gpt-4o-mini"
-```
-
-`.env.example` 是配置名称和值的参考样例。程序直接读取 PowerShell 环境变量，不会自动加载 `.env` 文件。
-
-发送一个问题：
-
-```powershell
-python -m app.cli "请用一句话介绍人工智能"
-```
-
-成功时输出 JSON：
-
-```json
-{"answer":"模型返回的回答"}
-```
-
-运行测试：
-
-```powershell
-python -m pytest
-```
+目前先学习 Python 基础和项目命令。应用功能和测试会在后续学习步骤中逐项添加。
 
 退出虚拟环境：
 
@@ -56,14 +30,9 @@ deactivate
 
 ```text
 .
-├── app/              # 应用代码
-│   ├── cli.py        # 命令行入口
-│   ├── client.py     # 模型 API 客户端
-│   └── config.py     # 环境变量配置
-├── tests/            # 自动化测试
-├── .env.example      # 配置示例
+├── app/              # 后续逐步添加应用代码
 ├── PHASE1.md         # 阶段 1 任务说明
 ├── LEARNING.md       # 零基础学习路线
 ├── ROADMAP.md        # 总体路线图
-└── pyproject.toml    # Python 项目和测试配置
+└── pyproject.toml    # Python 项目配置
 ```
