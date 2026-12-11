@@ -197,6 +197,18 @@ $env:OPENAI_API_KEY = "你的 API 密钥"
 
 练习：先运行测试，再在 PowerShell 中查看 `$env:OPENAI_API_KEY`。不要把真实密钥发到聊天中或提交到 Git。
 
+## 第 17 课：认识 JSON
+
+运行：
+
+```powershell
+.\.venv\Scripts\python.exe -m app.json_demo
+```
+
+JSON 是程序之间交换数据时常用的文字格式。`json.dumps(字典)` 把 Python 字典转换成 JSON 文字。`json.loads(文字)` 再把 JSON 文字读回 Python 数据。`ensure_ascii=False` 让中文直接显示。
+
+练习：给 `person` 添加一个 `"city"` 键，再运行程序，看看 JSON 文字里是否包含它。
+
 命令行问答、API 配置和模型调用会放到后续步骤，届时再解释所需代码。
 
 ## 学习记录

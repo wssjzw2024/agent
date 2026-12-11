@@ -54,6 +54,12 @@ python -m app.profile
 python -m app.faq
 ```
 
+JSON 格式练习：
+
+```powershell
+python -m app.json_demo
+```
+
 每个步骤的说明和练习见 [LEARNING.md](LEARNING.md)。
 
 运行自动测试：
@@ -87,7 +93,8 @@ deactivate
 │   ├── shopping_list.py  # 列表和 for 循环
 │   ├── profile.py    # 字典和键值
 │   ├── faq.py        # 使用字典查找本地问答
-│   └── config.py     # 读取模型 API 配置
+│   ├── config.py     # 读取模型 API 配置
+│   └── json_demo.py  # 字典与 JSON 互相转换
 ├── tests/            # 自动化测试
 ├── PHASE1.md         # 阶段 1 任务说明
 ├── LEARNING.md       # 零基础学习路线
