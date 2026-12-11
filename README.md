@@ -62,6 +62,14 @@ python -m app.faq
 python -m unittest discover -s tests
 ```
 
+设置模型 API 密钥时，在 PowerShell 当前窗口执行：
+
+```powershell
+$env:OPENAI_API_KEY = "你的 API 密钥"
+```
+
+密钥只保存在当前终端会话中，不要写入项目代码或提交到 Git。
+
 退出虚拟环境：
 
 ```powershell
@@ -78,7 +86,8 @@ deactivate
 │   ├── age.py        # 文字转数字、计算和条件判断
 │   ├── shopping_list.py  # 列表和 for 循环
 │   ├── profile.py    # 字典和键值
-│   └── faq.py        # 使用字典查找本地问答
+│   ├── faq.py        # 使用字典查找本地问答
+│   └── config.py     # 读取模型 API 配置
 ├── tests/            # 自动化测试
 ├── PHASE1.md         # 阶段 1 任务说明
 ├── LEARNING.md       # 零基础学习路线

@@ -177,6 +177,26 @@ Get-ChildItem app
 
 练习：把测试里的问题改成一个不存在的问题，再运行测试，看看测试怎样报告结果。之后把问题改回来。
 
+## 第 16 课：读取环境变量
+
+运行测试：
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests
+```
+
+`app.config` 用 `os.getenv("OPENAI_API_KEY", "")` 读取系统环境变量。如果没有设置，函数会显示清楚的错误。密钥放在运行环境里，代码只读取它，不把真实密钥写进文件。
+
+测试用 `patch.dict` 临时准备一个假密钥，检查读取和缺失两种情况。测试结束后，临时设置会自动恢复。
+
+可以在 PowerShell 当前窗口设置环境变量：
+
+```powershell
+$env:OPENAI_API_KEY = "你的 API 密钥"
+```
+
+练习：先运行测试，再在 PowerShell 中查看 `$env:OPENAI_API_KEY`。不要把真实密钥发到聊天中或提交到 Git。
+
 命令行问答、API 配置和模型调用会放到后续步骤，届时再解释所需代码。
 
 ## 学习记录
