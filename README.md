@@ -72,9 +72,12 @@ python -m unittest discover -s tests
 
 ```powershell
 $env:DEEPSEEK_API_KEY = "你的 DeepSeek API 密钥"
+$env:DEEPSEEK_API_URL = "你的中转地址/v1/chat/completions"
 ```
 
-程序默认使用 `deepseek-flash`，通常只需设置 API 密钥。需要使用其他可用模型时，再设置 `$env:DEEPSEEK_MODEL`。密钥只保存在当前终端会话中，不要写入项目代码或提交到 Git。
+如果使用 DeepSeek 官方接口，可以不设置 `DEEPSEEK_API_URL`，程序会使用官方地址。使用中转服务时，把 `DEEPSEEK_API_URL` 设置为中转服务提供的完整 Chat Completions 地址。
+
+程序默认使用 `deepseek-flash`，需要使用其他可用模型时，再设置 `$env:DEEPSEEK_MODEL`。密钥只保存在当前终端会话中，不要写入项目代码或提交到 Git。
 
 启动问答程序：
 

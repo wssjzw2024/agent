@@ -27,6 +27,7 @@ class AskModelTests(unittest.TestCase):
         )
         environment = {
             "DEEPSEEK_API_KEY": "test-key",
+            "DEEPSEEK_API_URL": "https://relay.example.com/v1/chat/completions",
             "DEEPSEEK_MODEL": "test-model",
         }
 
@@ -38,7 +39,7 @@ class AskModelTests(unittest.TestCase):
         request = mock_urlopen.call_args.args[0]
         self.assertEqual(
             request.full_url,
-            "https://api.deepseek.com/v1/chat/completions",
+            "https://relay.example.com/v1/chat/completions",
         )
         self.assertEqual(request.get_header("Authorization"), "Bearer test-key")
         sent_data = json.loads(request.data.decode("utf-8"))
