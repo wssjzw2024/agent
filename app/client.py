@@ -4,7 +4,7 @@ import json
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-from app.config import get_api_key, get_api_url, get_model
+from app.config import get_api_key, get_model
 
 
 class ModelAPIError(RuntimeError):
@@ -21,7 +21,7 @@ def ask_model(question):
         "messages": [{"role": "user", "content": question}],
     }
     request = Request(
-        get_api_url(),
+        "https://api.deepseek.com/v1/chat/completions",
         data=json.dumps(payload).encode("utf-8"),
         headers={
             "Authorization": f"Bearer {get_api_key()}",

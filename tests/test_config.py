@@ -2,7 +2,7 @@ import os
 import unittest
 from unittest.mock import patch
 
-from app.config import get_api_key, get_api_url, get_model
+from app.config import get_api_key, get_model
 
 
 class GetAPIKeyTests(unittest.TestCase):
@@ -14,25 +14,6 @@ class GetAPIKeyTests(unittest.TestCase):
         with patch.dict(os.environ, {}, clear=True):
             with self.assertRaisesRegex(ValueError, "DEEPSEEK_API_KEY"):
                 get_api_key()
-
-
-class GetAPIURLTests(unittest.TestCase):
-    def test_returns_api_url_from_environment(self):
-        environment = {
-            "DEEPSEEK_API_URL": "https://relay.example.com/v1/chat/completions"
-        }
-        with patch.dict(os.environ, environment):
-            self.assertEqual(
-                get_api_url(),
-                "https://relay.example.com/v1/chat/completions",
-            )
-
-    def test_uses_official_url_when_missing(self):
-        with patch.dict(os.environ, {}, clear=True):
-            self.assertEqual(
-                get_api_url(),
-                "https://api.deepseek.com/v1/chat/completions",
-            )
 
 
 class GetModelTests(unittest.TestCase):
