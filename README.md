@@ -21,43 +21,43 @@ python -m pip install -e .
 目前从变量和 `print` 开始。运行第一个小练习：
 
 ```powershell
-python -m app.hello
+python -m app.basics.hello
 ```
 
 也可以运行交互练习，输入名字后查看问候结果：
 
 ```powershell
-python -m app.greet
+python -m app.basics.greet
 ```
 
 也可以运行数字练习，输入年龄查看明年的年龄：
 
 ```powershell
-python -m app.age
+python -m app.basics.age
 ```
 
 列表和循环练习：
 
 ```powershell
-python -m app.shopping_list
+python -m app.basics.shopping_list
 ```
 
 字典练习：
 
 ```powershell
-python -m app.profile
+python -m app.basics.profile
 ```
 
 本地问答练习：
 
 ```powershell
-python -m app.faq
+python -m app.basics.faq
 ```
 
 JSON 格式练习：
 
 ```powershell
-python -m app.json_demo
+python -m app.basics.json_demo
 ```
 
 每个步骤的说明和练习见 [LEARNING.md](LEARNING.md)。
@@ -94,17 +94,18 @@ deactivate
 
 ```text
 .
-├── app/              # Python 学习练习和后续应用代码
-│   ├── hello.py      # 第一个变量与文字输出练习
-│   ├── greet.py      # 读取键盘输入并打招呼
-│   ├── age.py        # 文字转数字、计算和条件判断
-│   ├── shopping_list.py  # 列表和 for 循环
-│   ├── profile.py    # 字典和键值
-│   ├── faq.py        # 使用字典查找本地问答
+├── app/              # 应用代码
+│   ├── basics/       # Python 基础学习练习
+│   │   ├── hello.py
+│   │   ├── greet.py
+│   │   ├── age.py
+│   │   ├── shopping_list.py
+│   │   ├── profile.py
+│   │   ├── faq.py
+│   │   └── json_demo.py
 │   ├── config.py     # 读取模型 API 配置
 │   ├── client.py     # 发送问题并读取模型回答
-│   ├── cli.py        # 命令行问答入口
-│   └── json_demo.py  # 字典与 JSON 互相转换
+│   └── cli.py        # 命令行问答入口
 ├── tests/            # 自动化测试
 ├── PHASE1.md         # 阶段 1 任务说明
 ├── LEARNING.md       # 零基础学习路线

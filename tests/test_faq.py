@@ -1,6 +1,6 @@
 import unittest
 
-from app.faq import get_answer
+from app.basics.faq import get_answer
 
 
 class GetAnswerTests(unittest.TestCase):
