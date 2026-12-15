@@ -60,6 +60,14 @@ JSON 格式练习：
 python -m app.basics.json_demo
 ```
 
+本地只读知识查询工具：
+
+```powershell
+python -m app.tools
+```
+
+输入“办公时间”“报销流程”或“密码重置”等问题关键词，查看模拟知识库的查询结果。
+
 每个步骤的说明和练习见 [LEARNING.md](LEARNING.md)。
 
 运行自动测试：
@@ -105,7 +113,8 @@ deactivate
 │   │   └── json_demo.py
 │   ├── config.py     # 读取模型 API 配置
 │   ├── client.py     # 发送问题并读取模型回答
-│   └── cli.py        # 命令行问答入口
+│   ├── cli.py        # 命令行问答入口
+│   └── tools.py      # 模拟员工知识库只读查询工具
 ├── tests/            # 自动化测试
 ├── PHASE1.md         # 阶段 1 任务说明
 ├── LEARNING.md       # 零基础学习路线
