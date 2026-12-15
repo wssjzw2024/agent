@@ -1,9 +1,11 @@
 import json
 import os
+import sys
+import types
 import unittest
 from unittest.mock import patch
 
-from app.client import ModelAPIError, ask_model
+from app.client import ModelAPIError, ask_model, ask_model_with_sdk
 
 
 class FakeResponse:
@@ -56,6 +58,41 @@ class AskModelTests(unittest.TestCase):
             with patch("app.client.urlopen", return_value=response):
                 with self.assertRaisesRegex(ModelAPIError, "没有回答"):
                     ask_model("你好")
+
+    def test_sdk_sends_question_and_returns_answer(self):
+        response = types.SimpleNamespace(
+            choices=[types.SimpleNamespace(
+                message=types.SimpleNamespace(content="SDK 回答")
+            )]
+        )
+        fake_client = types.SimpleNamespace(
+            chat=types.SimpleNamespace(
+                completions=types.SimpleNamespace(
+                    create=unittest.mock.Mock(return_value=response)
+                )
+            )
+        )
+        fake_openai = types.ModuleType("openai")
+        fake_openai.APIError = type("APIError", (Exception,), {})
+        fake_openai.OpenAI = unittest.mock.Mock(return_value=fake_client)
+        environment = {
+            "DEEPSEEK_API_KEY": "test-key",
+            "DEEPSEEK_MODEL": "test-model",
+        }
+
+        with patch.dict(os.environ, environment):
+            with patch.dict(sys.modules, {"openai": fake_openai}):
+                answer = ask_model_with_sdk("你好")
+
+        self.assertEqual(answer, "SDK 回答")
+        fake_openai.OpenAI.assert_called_once_with(
+            api_key="test-key",
+            base_url="https://api.deepseek.com",
+        )
+        fake_client.chat.completions.create.assert_called_once_with(
+            model="test-model",
+            messages=[{"role": "user", "content": "你好"}],
+        )
 
 
 if __name__ == "__main__":

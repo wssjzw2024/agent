@@ -74,7 +74,7 @@ python -m unittest discover -s tests
 $env:DEEPSEEK_API_KEY = "你的 DeepSeek API 密钥"
 ```
 
-程序使用 DeepSeek 官方接口，默认模型是 `deepseek-flash`。需要使用其他可用模型时，再设置 `$env:DEEPSEEK_MODEL`。密钥只保存在当前终端会话中，不要写入项目代码或提交到 Git。
+程序使用 DeepSeek 官方接口，默认模型是 `deepseek-flash`。默认通过 Python 自带的 `urllib` 发送 HTTP 请求。设置 `$env:DEEPSEEK_CLIENT_MODE = "sdk"` 可以改用 OpenAI Python SDK。恢复 HTTP 方式时设置为 `http`，或清除该变量。需要使用其他可用模型时，再设置 `$env:DEEPSEEK_MODEL`。密钥只保存在当前终端会话中，不要写入项目代码或提交到 Git。
 
 启动问答程序：
 

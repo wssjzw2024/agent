@@ -2,7 +2,7 @@ import os
 import unittest
 from unittest.mock import patch
 
-from app.config import get_api_key, get_model
+from app.config import get_api_key, get_client_mode, get_model
 
 
 class GetAPIKeyTests(unittest.TestCase):
@@ -14,6 +14,21 @@ class GetAPIKeyTests(unittest.TestCase):
         with patch.dict(os.environ, {}, clear=True):
             with self.assertRaisesRegex(ValueError, "DEEPSEEK_API_KEY"):
                 get_api_key()
+
+
+class GetClientModeTests(unittest.TestCase):
+    def test_uses_http_mode_by_default(self):
+        with patch.dict(os.environ, {}, clear=True):
+            self.assertEqual(get_client_mode(), "http")
+
+    def test_reads_sdk_mode_from_environment(self):
+        with patch.dict(os.environ, {"DEEPSEEK_CLIENT_MODE": "sdk"}):
+            self.assertEqual(get_client_mode(), "sdk")
+
+    def test_rejects_unknown_mode(self):
+        with patch.dict(os.environ, {"DEEPSEEK_CLIENT_MODE": "other"}):
+            with self.assertRaisesRegex(ValueError, "http 或 sdk"):
+                get_client_mode()
 
 
 class GetModelTests(unittest.TestCase):

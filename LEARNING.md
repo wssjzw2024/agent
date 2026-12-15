@@ -213,9 +213,9 @@ JSON 是程序之间交换数据时常用的文字格式。`json.dumps(字典)` 
 
 `app.client` 负责把问题发给 DeepSeek 服务。真实请求需要 API 密钥，模型名称默认使用 `deepseek-flash`。需要选择其他模型时再设置 `DEEPSEEK_MODEL`。
 
-`Request` 把网址、JSON 数据和请求头放在一起。请求头中的 `Authorization` 用来发送密钥。`urlopen` 发送网络请求。服务返回 JSON 后，程序从 `choices` 中取出回答。
+`Request` 把网址、JSON 数据和请求头放在一起。请求头中的 `Authorization` 用来发送密钥。`urlopen` 发送网络请求。服务返回 JSON 后，程序从 `choices` 中取出回答。设置 `DEEPSEEK_CLIENT_MODE=sdk` 后，程序会改用 OpenAI Python SDK，由 SDK 负责组织 HTTP 请求并解析响应。
 
-测试通过模拟服务响应来检查请求内容和回答读取，不会连接网络，也不会产生 API 费用。
+测试通过模拟服务响应来检查 HTTP 和 SDK 两种调用，不会连接网络，也不会产生 API 费用。SDK 依赖在安装项目时一并安装。
 
 ## 第 19 课：启动问答程序
 
