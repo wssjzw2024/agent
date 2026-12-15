@@ -155,6 +155,46 @@ class AskAgentTests(unittest.TestCase):
                 with self.assertRaisesRegex(ModelAPIError, "SDK 请求模型服务失败"):
                     ask_agent("办公时间是什么？")
 
+    def test_reports_sdk_error_when_generating_final_answer(self):
+        tool_call = types.SimpleNamespace(
+            id="call-3",
+            function=types.SimpleNamespace(
+                name="search_knowledge",
+                arguments='{"query": "报销流程"}',
+            ),
+        )
+        assistant_message = types.SimpleNamespace(
+            content=None,
+            tool_calls=[tool_call],
+        )
+        sdk_api_error = type("APIError", (Exception,), {})
+        completions = types.SimpleNamespace(
+            create=Mock(
+                side_effect=[
+                    types.SimpleNamespace(
+                        choices=[types.SimpleNamespace(message=assistant_message)]
+                    ),
+                    sdk_api_error("simulated final answer failure"),
+                ]
+            )
+        )
+        fake_client = types.SimpleNamespace(
+            chat=types.SimpleNamespace(completions=completions)
+        )
+        fake_openai = types.ModuleType("openai")
+        fake_openai.APIError = sdk_api_error
+        fake_openai.OpenAI = Mock(return_value=fake_client)
+
+        with patch.dict(os.environ, {"DEEPSEEK_API_KEY": "test-key"}):
+            with patch.dict(sys.modules, {"openai": fake_openai}):
+                with self.assertRaisesRegex(
+                    ModelAPIError,
+                    "根据查询结果生成回答时失败",
+                ):
+                    ask_agent("报销要准备什么？")
+
+        self.assertEqual(completions.create.call_count, 2)
+
 
 if __name__ == "__main__":
     unittest.main()
