@@ -1,0 +1,99 @@
+import json
+import os
+import sys
+import types
+import unittest
+from unittest.mock import Mock, patch
+
+from app.agent import ask_agent
+from app.client import ModelAPIError
+
+
+class AskAgentTests(unittest.TestCase):
+    def test_uses_tool_result_to_answer_question(self):
+        tool_call = types.SimpleNamespace(
+            id="call-1",
+            function=types.SimpleNamespace(
+                name="search_knowledge",
+                arguments='{"query": "报销流程"}',
+            ),
+        )
+        assistant_message = types.SimpleNamespace(
+            content=None,
+            tool_calls=[tool_call],
+        )
+        final_message = types.SimpleNamespace(
+            content="报销需要附上发票并填写报销表。",
+            tool_calls=None,
+        )
+        completions = types.SimpleNamespace(
+            create=Mock(
+                side_effect=[
+                    types.SimpleNamespace(
+                        choices=[types.SimpleNamespace(message=assistant_message)]
+                    ),
+                    types.SimpleNamespace(
+                        choices=[types.SimpleNamespace(message=final_message)]
+                    ),
+                ]
+            )
+        )
+        fake_client = types.SimpleNamespace(
+            chat=types.SimpleNamespace(completions=completions)
+        )
+        fake_openai = types.ModuleType("openai")
+        fake_openai.APIError = type("APIError", (Exception,), {})
+        fake_openai.OpenAI = Mock(return_value=fake_client)
+
+        with patch.dict(
+            os.environ,
+            {"DEEPSEEK_API_KEY": "test-key", "DEEPSEEK_MODEL": "test-model"},
+        ):
+            with patch.dict(sys.modules, {"openai": fake_openai}):
+                answer = ask_agent("报销要准备什么？")
+
+        self.assertEqual(answer, "报销需要附上发票并填写报销表。")
+        self.assertEqual(completions.create.call_count, 2)
+        second_request = completions.create.call_args_list[1].kwargs
+        self.assertEqual(second_request["messages"][-1]["role"], "tool")
+        self.assertEqual(second_request["messages"][-1]["tool_call_id"], "call-1")
+        tool_result = json.loads(second_request["messages"][-1]["content"])
+        self.assertEqual(tool_result["found"], True)
+
+    def test_rejects_invalid_tool_arguments(self):
+        tool_call = types.SimpleNamespace(
+            id="call-1",
+            function=types.SimpleNamespace(
+                name="search_knowledge",
+                arguments='{"query": "报销流程", "extra": true}',
+            ),
+        )
+        assistant_message = types.SimpleNamespace(
+            content=None,
+            tool_calls=[tool_call],
+        )
+        fake_client = types.SimpleNamespace(
+            chat=types.SimpleNamespace(
+                completions=types.SimpleNamespace(
+                    create=Mock(
+                        return_value=types.SimpleNamespace(
+                            choices=[
+                                types.SimpleNamespace(message=assistant_message)
+                            ]
+                        )
+                    )
+                )
+            )
+        )
+        fake_openai = types.ModuleType("openai")
+        fake_openai.APIError = type("APIError", (Exception,), {})
+        fake_openai.OpenAI = Mock(return_value=fake_client)
+
+        with patch.dict(os.environ, {"DEEPSEEK_API_KEY": "test-key"}):
+            with patch.dict(sys.modules, {"openai": fake_openai}):
+                with self.assertRaisesRegex(ModelAPIError, "只包含 query"):
+                    ask_agent("报销要准备什么？")
+
+
+if __name__ == "__main__":
+    unittest.main()

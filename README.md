@@ -68,6 +68,15 @@ python -m app.tools
 
 输入“办公时间”“报销流程”或“密码重置”等问题关键词，查看模拟知识库的查询结果。
 
+通过模型按需查询知识库：
+
+```powershell
+$env:DEEPSEEK_API_KEY = "你的 DeepSeek API 密钥"
+python -m app.agent
+```
+
+这个 Agent 使用 SDK 进行工具调用。需要知道本地员工信息时，它会调用只读查询工具，再根据工具结果回答。
+
 每个步骤的说明和练习见 [LEARNING.md](LEARNING.md)。
 
 运行自动测试：
@@ -114,6 +123,7 @@ deactivate
 │   ├── config.py     # 读取模型 API 配置
 │   ├── client.py     # 发送问题并读取模型回答
 │   ├── cli.py        # 命令行问答入口
+│   ├── agent.py      # 通过模型调用只读知识查询工具
 │   └── tools.py      # 模拟员工知识库只读查询工具
 ├── tests/            # 自动化测试
 ├── PHASE1.md         # 阶段 1 任务说明
