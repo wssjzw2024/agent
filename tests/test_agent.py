@@ -138,6 +138,23 @@ class AskAgentTests(unittest.TestCase):
         tool_result = json.loads(second_request["messages"][-1]["content"])
         self.assertEqual(tool_result, {"found": False, "answer": None})
 
+    def test_converts_sdk_api_error_to_model_api_error(self):
+        sdk_api_error = type("APIError", (Exception,), {})
+        completions = types.SimpleNamespace(
+            create=Mock(side_effect=sdk_api_error("simulated API failure"))
+        )
+        fake_client = types.SimpleNamespace(
+            chat=types.SimpleNamespace(completions=completions)
+        )
+        fake_openai = types.ModuleType("openai")
+        fake_openai.APIError = sdk_api_error
+        fake_openai.OpenAI = Mock(return_value=fake_client)
+
+        with patch.dict(os.environ, {"DEEPSEEK_API_KEY": "test-key"}):
+            with patch.dict(sys.modules, {"openai": fake_openai}):
+                with self.assertRaisesRegex(ModelAPIError, "SDK 请求模型服务失败"):
+                    ask_agent("办公时间是什么？")
+
 
 if __name__ == "__main__":
     unittest.main()
