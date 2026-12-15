@@ -94,6 +94,50 @@ class AskAgentTests(unittest.TestCase):
                 with self.assertRaisesRegex(ModelAPIError, "只包含 query"):
                     ask_agent("报销要准备什么？")
 
+    def test_passes_not_found_result_back_to_model(self):
+        tool_call = types.SimpleNamespace(
+            id="call-2",
+            function=types.SimpleNamespace(
+                name="search_knowledge",
+                arguments='{"query": "附近餐厅"}',
+            ),
+        )
+        assistant_message = types.SimpleNamespace(
+            content=None,
+            tool_calls=[tool_call],
+        )
+        final_message = types.SimpleNamespace(
+            content="知识库里暂时没有附近餐厅的信息。",
+            tool_calls=None,
+        )
+        completions = types.SimpleNamespace(
+            create=Mock(
+                side_effect=[
+                    types.SimpleNamespace(
+                        choices=[types.SimpleNamespace(message=assistant_message)]
+                    ),
+                    types.SimpleNamespace(
+                        choices=[types.SimpleNamespace(message=final_message)]
+                    ),
+                ]
+            )
+        )
+        fake_client = types.SimpleNamespace(
+            chat=types.SimpleNamespace(completions=completions)
+        )
+        fake_openai = types.ModuleType("openai")
+        fake_openai.APIError = type("APIError", (Exception,), {})
+        fake_openai.OpenAI = Mock(return_value=fake_client)
+
+        with patch.dict(os.environ, {"DEEPSEEK_API_KEY": "test-key"}):
+            with patch.dict(sys.modules, {"openai": fake_openai}):
+                answer = ask_agent("附近有什么餐厅？")
+
+        self.assertEqual(answer, "知识库里暂时没有附近餐厅的信息。")
+        second_request = completions.create.call_args_list[1].kwargs
+        tool_result = json.loads(second_request["messages"][-1]["content"])
+        self.assertEqual(tool_result, {"found": False, "answer": None})
+
 
 if __name__ == "__main__":
     unittest.main()
