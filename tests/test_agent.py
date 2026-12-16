@@ -111,6 +111,32 @@ class AskAgentTests(unittest.TestCase):
                 ):
                     ask_agent("报销要准备什么？")
 
+    def test_rejects_unregistered_tool(self):
+        tool_call = types.SimpleNamespace(
+            id="call-unknown",
+            function=types.SimpleNamespace(
+                name="unknown_tool",
+                arguments="{}",
+            ),
+        )
+        assistant_message = types.SimpleNamespace(
+            content=None,
+            tool_calls=[tool_call],
+        )
+        fake_openai, _ = make_fake_openai(
+            types.SimpleNamespace(
+                choices=[types.SimpleNamespace(message=assistant_message)]
+            )
+        )
+
+        with patch.dict(os.environ, {"DEEPSEEK_API_KEY": "test-key"}):
+            with patch.dict(sys.modules, {"openai": fake_openai}):
+                with self.assertRaisesRegex(
+                    ModelAPIError,
+                    "未注册的工具",
+                ):
+                    ask_agent("报销要准备什么？")
+
     def test_passes_not_found_result_back_to_model(self):
         tool_call = types.SimpleNamespace(
             id="call-2",
