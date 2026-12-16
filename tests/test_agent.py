@@ -9,6 +9,18 @@ from app.agent import ask_agent
 from app.client import ModelAPIError
 
 
+def make_fake_openai(*responses):
+    """创建返回指定模拟结果的 OpenAI 模块。"""
+    completions = types.SimpleNamespace(create=Mock(side_effect=responses))
+    fake_client = types.SimpleNamespace(
+        chat=types.SimpleNamespace(completions=completions)
+    )
+    fake_openai = types.ModuleType("openai")
+    fake_openai.APIError = type("APIError", (Exception,), {})
+    fake_openai.OpenAI = Mock(return_value=fake_client)
+    return fake_openai, completions
+
+
 class AskAgentTests(unittest.TestCase):
     def test_uses_tool_result_to_answer_question(self):
         tool_call = types.SimpleNamespace(
@@ -26,24 +38,14 @@ class AskAgentTests(unittest.TestCase):
             content="报销需要附上发票并填写报销表。",
             tool_calls=None,
         )
-        completions = types.SimpleNamespace(
-            create=Mock(
-                side_effect=[
-                    types.SimpleNamespace(
-                        choices=[types.SimpleNamespace(message=assistant_message)]
-                    ),
-                    types.SimpleNamespace(
-                        choices=[types.SimpleNamespace(message=final_message)]
-                    ),
-                ]
-            )
+        fake_openai, completions = make_fake_openai(
+            types.SimpleNamespace(
+                choices=[types.SimpleNamespace(message=assistant_message)]
+            ),
+            types.SimpleNamespace(
+                choices=[types.SimpleNamespace(message=final_message)]
+            ),
         )
-        fake_client = types.SimpleNamespace(
-            chat=types.SimpleNamespace(completions=completions)
-        )
-        fake_openai = types.ModuleType("openai")
-        fake_openai.APIError = type("APIError", (Exception,), {})
-        fake_openai.OpenAI = Mock(return_value=fake_client)
 
         with patch.dict(
             os.environ,
@@ -72,22 +74,11 @@ class AskAgentTests(unittest.TestCase):
             content=None,
             tool_calls=[tool_call],
         )
-        fake_client = types.SimpleNamespace(
-            chat=types.SimpleNamespace(
-                completions=types.SimpleNamespace(
-                    create=Mock(
-                        return_value=types.SimpleNamespace(
-                            choices=[
-                                types.SimpleNamespace(message=assistant_message)
-                            ]
-                        )
-                    )
-                )
+        fake_openai, _ = make_fake_openai(
+            types.SimpleNamespace(
+                choices=[types.SimpleNamespace(message=assistant_message)]
             )
         )
-        fake_openai = types.ModuleType("openai")
-        fake_openai.APIError = type("APIError", (Exception,), {})
-        fake_openai.OpenAI = Mock(return_value=fake_client)
 
         with patch.dict(os.environ, {"DEEPSEEK_API_KEY": "test-key"}):
             with patch.dict(sys.modules, {"openai": fake_openai}):
@@ -110,24 +101,14 @@ class AskAgentTests(unittest.TestCase):
             content="知识库里暂时没有附近餐厅的信息。",
             tool_calls=None,
         )
-        completions = types.SimpleNamespace(
-            create=Mock(
-                side_effect=[
-                    types.SimpleNamespace(
-                        choices=[types.SimpleNamespace(message=assistant_message)]
-                    ),
-                    types.SimpleNamespace(
-                        choices=[types.SimpleNamespace(message=final_message)]
-                    ),
-                ]
-            )
+        fake_openai, completions = make_fake_openai(
+            types.SimpleNamespace(
+                choices=[types.SimpleNamespace(message=assistant_message)]
+            ),
+            types.SimpleNamespace(
+                choices=[types.SimpleNamespace(message=final_message)]
+            ),
         )
-        fake_client = types.SimpleNamespace(
-            chat=types.SimpleNamespace(completions=completions)
-        )
-        fake_openai = types.ModuleType("openai")
-        fake_openai.APIError = type("APIError", (Exception,), {})
-        fake_openai.OpenAI = Mock(return_value=fake_client)
 
         with patch.dict(os.environ, {"DEEPSEEK_API_KEY": "test-key"}):
             with patch.dict(sys.modules, {"openai": fake_openai}):
@@ -140,15 +121,10 @@ class AskAgentTests(unittest.TestCase):
 
     def test_converts_sdk_api_error_to_model_api_error(self):
         sdk_api_error = type("APIError", (Exception,), {})
-        completions = types.SimpleNamespace(
-            create=Mock(side_effect=sdk_api_error("simulated API failure"))
+        fake_openai, _ = make_fake_openai(
+            sdk_api_error("simulated API failure")
         )
-        fake_client = types.SimpleNamespace(
-            chat=types.SimpleNamespace(completions=completions)
-        )
-        fake_openai = types.ModuleType("openai")
         fake_openai.APIError = sdk_api_error
-        fake_openai.OpenAI = Mock(return_value=fake_client)
 
         with patch.dict(os.environ, {"DEEPSEEK_API_KEY": "test-key"}):
             with patch.dict(sys.modules, {"openai": fake_openai}):
@@ -168,22 +144,13 @@ class AskAgentTests(unittest.TestCase):
             tool_calls=[tool_call],
         )
         sdk_api_error = type("APIError", (Exception,), {})
-        completions = types.SimpleNamespace(
-            create=Mock(
-                side_effect=[
-                    types.SimpleNamespace(
-                        choices=[types.SimpleNamespace(message=assistant_message)]
-                    ),
-                    sdk_api_error("simulated final answer failure"),
-                ]
-            )
+        fake_openai, completions = make_fake_openai(
+            types.SimpleNamespace(
+                choices=[types.SimpleNamespace(message=assistant_message)]
+            ),
+            sdk_api_error("simulated final answer failure"),
         )
-        fake_client = types.SimpleNamespace(
-            chat=types.SimpleNamespace(completions=completions)
-        )
-        fake_openai = types.ModuleType("openai")
         fake_openai.APIError = sdk_api_error
-        fake_openai.OpenAI = Mock(return_value=fake_client)
 
         with patch.dict(os.environ, {"DEEPSEEK_API_KEY": "test-key"}):
             with patch.dict(sys.modules, {"openai": fake_openai}):
