@@ -1,10 +1,14 @@
 """使用模型按需查询本地员工知识库。"""
 
 import json
+import logging
 
 from app.config import get_api_key, get_model
 from app.client import ModelAPIError
 from app.tools import search_knowledge
+
+
+logger = logging.getLogger(__name__)
 
 
 TOOL_DEFINITION = {
@@ -32,6 +36,8 @@ def ask_agent(question):
     question = question.strip()
     if not question:
         raise ValueError("问题不能为空。")
+
+    logger.info("Agent 开始处理请求")
 
     try:
         from openai import APIError, OpenAI
@@ -70,11 +76,15 @@ def ask_agent(question):
 
     tool_calls = assistant_message.tool_calls
     if not tool_calls:
-        return _get_answer(assistant_message.content)
+        answer = _get_answer(assistant_message.content)
+        logger.info("Agent 直接回答完成")
+        return answer
 
     messages.append(assistant_message)
     for tool_call in tool_calls:
+        logger.info("模型请求工具 %s", tool_call.function.name)
         result = _run_tool_call(tool_call)
+        logger.info("工具查询完成，found=%s", result["found"])
         messages.append(
             {
                 "role": "tool",
@@ -97,7 +107,9 @@ def ask_agent(question):
     if final_message.tool_calls:
         raise ModelAPIError("模型重复请求工具，暂时无法完成回答。")
 
-    return _get_answer(final_message.content)
+    answer = _get_answer(final_message.content)
+    logger.info("Agent 回答生成完成")
+    return answer
 
 
 def _run_tool_call(tool_call):
@@ -132,6 +144,11 @@ def _get_answer(content):
 
 
 def main():
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(levelname)s %(name)s %(message)s",
+    )
+
     question = input("请输入员工问题：").strip()
     if not question:
         print("问题不能为空。")
@@ -142,6 +159,7 @@ def main():
     except ValueError as error:
         print(f"输入错误：{error}")
     except ModelAPIError as error:
+        logger.error("Agent 请求失败：%s", error)
         print(f"请求失败：{error}")
     else:
         print(f"回答：{answer}")
