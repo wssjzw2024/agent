@@ -22,6 +22,26 @@ def make_fake_openai(*responses):
 
 
 class AskAgentTests(unittest.TestCase):
+    def test_logs_when_agent_answers_without_tool(self):
+        assistant_message = types.SimpleNamespace(
+            content="办公时间是上午九点到下午六点。",
+            tool_calls=None,
+        )
+        fake_openai, completions = make_fake_openai(
+            types.SimpleNamespace(
+                choices=[types.SimpleNamespace(message=assistant_message)]
+            )
+        )
+
+        with patch.dict(os.environ, {"DEEPSEEK_API_KEY": "test-key"}):
+            with patch.dict(sys.modules, {"openai": fake_openai}):
+                with self.assertLogs("app.agent", level="INFO") as logs:
+                    answer = ask_agent("你好")
+
+        self.assertEqual(answer, "办公时间是上午九点到下午六点。")
+        self.assertEqual(completions.create.call_count, 1)
+        self.assertIn("Agent 直接回答完成", "\n".join(logs.output))
+
     def test_logs_tool_call_and_result(self):
         tool_call = types.SimpleNamespace(
             id="call-1",
