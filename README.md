@@ -85,9 +85,25 @@ python -m app.agent
 - Python 基础、命令行问答和离线测试已有入门内容。真实 API 调用需要配置本地密钥后验证。
 - 单 Agent 已有调用只读知识工具的基础闭环，细节见 [PHASE1.md](PHASE1.md)。
 - 工作流状态刚开始实现，当前学习重点是理解任务状态如何推进。
+- 任务状态可以通过 `app.task_store` 保存到 JSON 文件，并在程序重新启动后恢复。
 - 总体阶段状态和后续 LangChain、LangGraph、DeepAgents 学习顺序见 [ROADMAP.md](ROADMAP.md)。
 
 建议先完成手写工作流，再用同一任务逐步学习 LangChain、LangGraph 和 DeepAgents，便于对照框架抽象与底层原理。
+
+保存和恢复任务状态的最小示例：
+
+```python
+from app.task_store import load_task, save_task
+from app.workflow import create_task
+
+task = create_task("帮我整理报销材料")
+save_task(task, "task.json")
+
+restored_task = load_task("task.json")
+print(restored_task)
+```
+
+示例会在当前目录生成 `task.json`。这是学习持久化状态的练习文件，不要把真实敏感数据写入仓库。
 
 运行自动测试：
 
