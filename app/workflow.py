@@ -40,3 +40,31 @@ def wait_for_confirmation(task):
     task["step"] = "confirm_draft"
 
     return task
+
+
+def confirm_task(task):
+    """人工确认草稿后，完成任务。"""
+    if task["status"] != "waiting_confirmation":
+        raise ValueError("只有等待人工确认的任务才能确认。")
+
+    if task["step"] != "confirm_draft":
+        raise ValueError("只有确认草稿步骤才能完成任务。")
+
+    task["status"] = "completed"
+    task["step"] = "done"
+
+    return task
+
+
+def reject_task(task):
+    """人工拒绝草稿后，返回草稿准备步骤。"""
+    if task["status"] != "waiting_confirmation":
+        raise ValueError("只有等待人工确认的任务才能拒绝。")
+
+    if task["step"] != "confirm_draft":
+        raise ValueError("只有确认草稿步骤才能拒绝。")
+
+    task["status"] = "in_progress"
+    task["step"] = "prepare_draft"
+
+    return task
