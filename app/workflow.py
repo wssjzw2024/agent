@@ -15,3 +15,14 @@ def create_task(question):
     }
 
     return task
+
+
+def advance_task(task):
+    """把等待处理的任务推进到准备草稿步骤。"""
+    if task["status"] != "pending":
+        raise ValueError("只有等待处理的任务才能开始。")
+
+    task["status"] = "in_progress"
+    task["step"] = "prepare_draft"
+
+    return task
