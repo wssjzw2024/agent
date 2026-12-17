@@ -1,6 +1,6 @@
 import unittest
 
-from app.workflow import advance_task, create_task
+from app.workflow import advance_task, create_task, wait_for_confirmation
 
 
 class CreateTaskTests(unittest.TestCase):
@@ -29,6 +29,29 @@ class CreateTaskTests(unittest.TestCase):
 
         with self.assertRaisesRegex(ValueError, "只有等待处理的任务才能开始"):
             advance_task(task)
+
+    def test_waits_for_confirmation_after_preparing_draft(self):
+        task = create_task("帮我整理报销材料")
+        advance_task(task)
+
+        wait_for_confirmation(task)
+
+        self.assertEqual(task["status"], "waiting_confirmation")
+        self.assertEqual(task["step"], "confirm_draft")
+
+    def test_rejects_confirmation_when_task_is_not_in_progress(self):
+        task = create_task("帮我整理报销材料")
+
+        with self.assertRaisesRegex(ValueError, "只有进行中的任务"):
+            wait_for_confirmation(task)
+
+    def test_rejects_confirmation_from_wrong_step(self):
+        task = create_task("帮我整理报销材料")
+        task["status"] = "in_progress"
+        task["step"] = "collect_info"
+
+        with self.assertRaisesRegex(ValueError, "只有草稿准备步骤"):
+            wait_for_confirmation(task)
 
 
 if __name__ == "__main__":

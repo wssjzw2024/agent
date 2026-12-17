@@ -26,3 +26,17 @@ def advance_task(task):
     task["step"] = "prepare_draft"
 
     return task
+
+
+def wait_for_confirmation(task):
+    """草稿准备好后，将任务设为等待人工确认。"""
+    if task["status"] != "in_progress":
+        raise ValueError("只有进行中的任务才能等待确认。")
+
+    if task["step"] != "prepare_draft":
+        raise ValueError("只有草稿准备步骤才能进入确认。")
+
+    task["status"] = "waiting_confirmation"
+    task["step"] = "confirm_draft"
+
+    return task
