@@ -80,6 +80,15 @@ python -m app.agent
 
 每个步骤的说明和练习见 [LEARNING.md](LEARNING.md)。
 
+## 当前学习进度
+
+- Python 基础、命令行问答和离线测试已有入门内容。真实 API 调用需要配置本地密钥后验证。
+- 单 Agent 已有调用只读知识工具的基础闭环，细节见 [PHASE1.md](PHASE1.md)。
+- 工作流状态刚开始实现，当前学习重点是理解任务状态如何推进。
+- 总体阶段状态和后续 LangChain、LangGraph、DeepAgents 学习顺序见 [ROADMAP.md](ROADMAP.md)。
+
+建议先完成手写工作流，再用同一任务逐步学习 LangChain、LangGraph 和 DeepAgents，便于对照框架抽象与底层原理。
+
 运行自动测试：
 
 ```powershell
