@@ -68,3 +68,17 @@ def reject_task(task):
     task["step"] = "prepare_draft"
 
     return task
+
+
+def cancel_task(task):
+    """取消一个尚未完成的任务。"""
+    if task["status"] == "completed":
+        raise ValueError("已完成的任务不能取消。")
+
+    if task["status"] == "cancelled":
+        raise ValueError("任务已经取消。")
+
+    task["status"] = "cancelled"
+    task["step"] = "cancelled"
+
+    return task

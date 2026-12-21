@@ -2,6 +2,7 @@ import unittest
 
 from app.workflow import (
     advance_task,
+    cancel_task,
     confirm_task,
     create_task,
     reject_task,
@@ -90,6 +91,40 @@ class CreateTaskTests(unittest.TestCase):
 
         with self.assertRaisesRegex(ValueError, "只有等待人工确认的任务"):
             reject_task(task)
+
+    def test_cancels_pending_task(self):
+        task = create_task("帮我整理报销材料")
+
+        cancel_task(task)
+
+        self.assertEqual(task["status"], "cancelled")
+        self.assertEqual(task["step"], "cancelled")
+
+    def test_cancels_task_waiting_for_confirmation(self):
+        task = create_task("帮我整理报销材料")
+        advance_task(task)
+        wait_for_confirmation(task)
+
+        cancel_task(task)
+
+        self.assertEqual(task["status"], "cancelled")
+        self.assertEqual(task["step"], "cancelled")
+
+    def test_rejects_cancelling_completed_task(self):
+        task = create_task("帮我整理报销材料")
+        advance_task(task)
+        wait_for_confirmation(task)
+        confirm_task(task)
+
+        with self.assertRaisesRegex(ValueError, "已完成的任务不能取消"):
+            cancel_task(task)
+
+    def test_rejects_cancelling_task_twice(self):
+        task = create_task("帮我整理报销材料")
+        cancel_task(task)
+
+        with self.assertRaisesRegex(ValueError, "任务已经取消"):
+            cancel_task(task)
 
 
 if __name__ == "__main__":

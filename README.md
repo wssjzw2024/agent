@@ -105,6 +105,18 @@ print(restored_task)
 
 示例会在当前目录生成 `task.json`。这是学习持久化状态的练习文件，不要把真实敏感数据写入仓库。
 
+取消尚未完成的任务：
+
+```python
+from app.workflow import cancel_task, create_task
+
+task = create_task("帮我整理报销材料")
+cancel_task(task)
+print(task)
+```
+
+取消后的任务状态是 `cancelled`。已经完成或已经取消的任务不能再次取消。
+
 运行自动测试：
 
 ```powershell
