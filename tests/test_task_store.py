@@ -3,7 +3,12 @@ import unittest
 from pathlib import Path
 
 from app.task_store import load_task, save_task
-from app.workflow import advance_task, create_task, wait_for_confirmation
+from app.workflow import (
+    advance_task,
+    confirm_task,
+    create_task,
+    wait_for_confirmation,
+)
 
 
 class TaskStoreTests(unittest.TestCase):
@@ -36,6 +41,22 @@ class TaskStoreTests(unittest.TestCase):
 
             with self.assertRaisesRegex(ValueError, "任务文件不是有效的 JSON"):
                 load_task(file_path)
+
+    def test_loaded_task_can_continue_workflow(self):
+        task = create_task("帮我整理报销材料")
+        advance_task(task)
+        wait_for_confirmation(task)
+
+        with tempfile.TemporaryDirectory() as directory:
+            file_path = Path(directory) / "task.json"
+
+            save_task(task, file_path)
+            loaded_task = load_task(file_path)
+
+        confirm_task(loaded_task)
+
+        self.assertEqual(loaded_task["status"], "completed")
+        self.assertEqual(loaded_task["step"], "done")
 
 
 if __name__ == "__main__":

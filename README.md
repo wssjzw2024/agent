@@ -117,6 +117,23 @@ print(task)
 
 取消后的任务状态是 `cancelled`。已经完成或已经取消的任务不能再次取消。
 
+从文件恢复任务后继续执行：
+
+```python
+from app.task_store import load_task, save_task
+from app.workflow import confirm_task, create_task
+
+task = create_task("帮我整理报销材料")
+save_task(task, "task.json")
+
+restored_task = load_task("task.json")
+confirm_task(restored_task)
+
+print(restored_task)
+```
+
+读取出来的任务仍然是 Python 字典，可以继续传给工作流函数处理。
+
 运行自动测试：
 
 ```powershell
