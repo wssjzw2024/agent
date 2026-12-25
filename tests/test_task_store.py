@@ -42,6 +42,36 @@ class TaskStoreTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "任务文件不是有效的 JSON"):
                 load_task(file_path)
 
+    def test_rejects_json_list(self):
+        with tempfile.TemporaryDirectory() as directory:
+            file_path = Path(directory) / "task.json"
+            file_path.write_text('["not", "a", "task"]', encoding="utf-8")
+
+            with self.assertRaisesRegex(ValueError, "必须是 JSON 对象"):
+                load_task(file_path)
+
+    def test_rejects_missing_task_field(self):
+        with tempfile.TemporaryDirectory() as directory:
+            file_path = Path(directory) / "task.json"
+            file_path.write_text(
+                '{"question": "整理报销材料", "status": "pending"}',
+                encoding="utf-8",
+            )
+
+            with self.assertRaisesRegex(ValueError, "缺少字段：step"):
+                load_task(file_path)
+
+    def test_rejects_task_field_with_wrong_type(self):
+        with tempfile.TemporaryDirectory() as directory:
+            file_path = Path(directory) / "task.json"
+            file_path.write_text(
+                '{"question": "整理报销材料", "status": "pending", "step": 1}',
+                encoding="utf-8",
+            )
+
+            with self.assertRaisesRegex(ValueError, "step 必须是字符串"):
+                load_task(file_path)
+
     def test_loaded_task_can_continue_workflow(self):
         task = create_task("帮我整理报销材料")
         advance_task(task)
